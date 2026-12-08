@@ -1,0 +1,300 @@
+@font-face {
+  font-family: Inter;
+  src: url("hold-before-you-step/assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f6f4ec;
+  --ink: #22261e;
+  --muted: #565d50;
+  --rule: #cdd0c3;
+  --link: #31563e;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 Inter, system-ui, sans-serif;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  transform: translateY(calc(-100% - 1.25rem));
+  background: var(--paper);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.container {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 59rem);
+  margin-inline: auto;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.site-header {
+  min-height: 4.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header a,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.wordmark {
+  font-weight: 700;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.49fr);
+  gap: 1.25rem clamp(1.5rem, 5vw, 4.25rem);
+  align-items: center;
+  padding-block: clamp(2rem, 4.5vw, 4rem) clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(3rem, 7.4vw, 5.9rem)/1 var(--serif);
+  letter-spacing: -0.07em;
+}
+
+.intro-summary {
+  max-width: 45ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.intro-bio {
+  max-width: 59ch;
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+}
+
+.profile-links,
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.profile-links {
+  margin-top: 0.35rem;
+}
+
+.profile-links a,
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.profile-details {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.profile-details > div {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.profile-details dd {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.profile-details strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.application-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.7rem 0.95rem;
+  border-inline-start: 3px solid #647347;
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: #e9edda;
+  font-size: 0.925rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  font: 400 1.75rem/1.2 var(--serif);
+}
+
+.section-title::after {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+  content: "";
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  padding-block: 1.6rem;
+}
+
+.project + .project {
+  border-top: 1px solid var(--rule);
+}
+
+.project h3 {
+  margin: 0.2rem 0;
+  font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.14 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.project h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project h3 a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.project-authors,
+.project-summary {
+  max-width: 65ch;
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.project-authors {
+  font-size: 0.875rem;
+}
+
+.project-authors strong {
+  color: var(--ink);
+}
+
+.project-links {
+  margin-top: 0.2rem;
+}
+
+.project-image {
+  position: relative;
+  aspect-ratio: 1.24;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background: #e4e4d8;
+}
+
+.project-image img {
+  display: block;
+}
+
+.hold-photo img {
+  /* Frame the right-hand hardware trial in the original comparison poster. */
+  position: absolute;
+  inset: -32.5% auto auto -151%;
+  width: 267%;
+  height: auto;
+}
+
+.buoy-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.site-footer {
+  margin-top: 0.85rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+@media (max-width: 44rem) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .profile-details,
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image {
+    width: min(100%, 15rem);
+  }
+}
