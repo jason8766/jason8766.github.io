@@ -101,10 +101,10 @@ a:focus-visible {
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.44fr);
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.48fr);
   align-items: end;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  padding-block: clamp(3.5rem, 6.5vw, 6rem) clamp(3rem, 6vw, 5rem);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 5vw, 4.75rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .eyebrow {
@@ -137,19 +137,74 @@ h1,
 
 h1 {
   margin: 0.75rem 0 0;
-  font-size: clamp(3.7rem, 8vw, 7.65rem);
+  font-size: clamp(3.7rem, 7.6vw, 6.75rem);
   letter-spacing: -0.075em;
   line-height: 0.98;
 }
 
 .intro-summary {
-  max-width: 27ch;
-  margin: 0;
-  padding-inline-start: 1.15rem;
-  border-inline-start: 2px solid var(--rule);
+  max-width: 47ch;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.intro-bio {
+  max-width: 60ch;
+  margin: 0.75rem 0 0;
   color: var(--muted);
-  font-size: clamp(1rem, 1.7vw, 1.25rem);
-  line-height: 1.55;
+}
+
+.email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin-block-start: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.email-link:hover {
+  color: var(--muted);
+}
+
+.profile-details {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.profile-details > div {
+  padding-block-start: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.profile-details dt,
+.profile-details dd {
+  color: var(--muted);
+}
+
+.profile-details dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+}
+
+.profile-details strong {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.application-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-inline-start: 3px solid #647347;
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: #e9edda;
+  font-size: 0.9375rem;
 }
 
 .section-title {
@@ -292,8 +347,8 @@ h1 {
     grid-template-columns: 1fr;
   }
 
-  .intro-summary {
-    max-width: 36ch;
+  .profile-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project {
@@ -307,6 +362,12 @@ h1 {
 
   .experiment {
     border-radius: 0 0 0.85rem 0.85rem;
+  }
+}
+
+@media (max-width: 35rem) {
+  .profile-details {
+    grid-template-columns: 1fr;
   }
 }
 
