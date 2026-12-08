@@ -17,7 +17,7 @@
       <div class="nav-sections">
         <a href="#overview">Overview</a>
         <a href="#system">System</a>
-        <a href="#field-tests">Field tests</a>
+        <a href="#field-tests">Results</a>
       </div>
     </div>
   </nav>
@@ -49,8 +49,8 @@
             <dd><strong>52 uploads</strong> The server acknowledged 52 telemetry files, with zero pending at recovery.</dd>
           </div>
           <div>
-            <dt>Onboard logging</dt>
-            <dd><strong>Three measurements</strong> The buoy recorded underwater sound, motion, and water temperature locally.</dd>
+            <dt>Wave-tank validation</dt>
+            <dd><strong>4.7% mean error</strong> Dominant wave frequency estimated from buoy motion over 0.55–1.70 Hz.</dd>
           </div>
         </dl>
       </div>
@@ -63,6 +63,7 @@
           <div>
             <h3>From an existing hull to a monitoring platform</h3>
             <p>We adapted a passive instrument carrier for nearshore monitoring. A free-flooding outer hull provided space for closed-cell flotation foam, while separate sealed enclosures protected the battery and electronics.</p>
+            <p>The unballasted prototype weighed <strong>23.1 kg</strong>, with a predicted saltwater freeboard of <strong>19.1 cm</strong>. Adding 12 kg of removable ballast lowered the calculated centre of gravity by 12.4 cm and reduced predicted freeboard to 16.1 cm. We used the unballasted configuration in Brighton.</p>
             <h3>My role</h3>
             <p>I led our five-person team through the build and trials. I contributed to the mechanical build and focused on integrating the sensors, profiling power draw, and building the dashboard used to monitor the buoy from shore.</p>
           </div>
@@ -88,10 +89,42 @@
             <figcaption>Electrical and data architecture from the capstone report.</figcaption>
           </figure>
           <div>
-            <h3>Sensing and storage</h3>
-            <p>A hydrophone recorded underwater sound. An inertial measurement unit captured buoy motion to help interpret the sound, and a probe measured water temperature.</p>
-            <h3>Power and telemetry</h3>
-            <p>Bench measurements across boot, idle, and recording showed that continuous operation for two weeks would exceed the prototype’s battery capacity. We designed for scheduled operation and used 4G/LTE to send small status updates to a React and FastAPI dashboard.</p>
+            <h3>Acoustic capture and storage</h3>
+            <p>An Aquarian H2DM hydrophone fed a HiFiBerry DAC+ADC Pro on a Raspberry Pi 4. The recording path used <strong>96 kHz, 32-bit stereo files</strong>. Both channels carried the same signal, resulting in about <strong>66 GB per day</strong> at continuous capture. Saving one channel would halve that volume. A 1 TB SSD held the raw audio and motion logs.</p>
+            <h3>Telemetry and dashboard</h3>
+            <p>The Pi indexed recordings in SQLite and queued uploads for when 4G/LTE was available. FastAPI served telemetry to the React dashboard, and shared JSON schemas kept the edge, backend, and dashboard consistent. Shore-side status included GNSS position, battery, storage, and recording activity. <a href="https://github.com/PriestlyAdejo/coastal-buoy-monitoring-platform">Project source code</a></p>
+          </div>
+        </div>
+
+        <div class="technical-block" id="power">
+          <h3>Power budget and recording schedule</h3>
+          <div class="split power-grid">
+            <div>
+              <p>In a 17.4-minute bench test on the 5 V rail, the system averaged <strong>4.03 W at boot, 4.38 W at idle, and 4.27 W while recording</strong>. The navigation light was measured separately. Keeping the Pi and its peripherals powered dominated the load, so we modelled switching them off between recording windows.</p>
+              <p>The projection assumes a nominal 120 Wh battery, 90% converter efficiency, and four hours of navigation lighting per day. The scheduled case omits boot and standby energy.</p>
+            </div>
+            <table class="data-table">
+              <caption>Projected runtime from a 12 V, 10 Ah pack</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Recording schedule</th>
+                  <th scope="col">Energy per day</th>
+                  <th scope="col">Runtime</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Continuous</th>
+                  <td>≈125 Wh</td>
+                  <td>≈23 h</td>
+                </tr>
+                <tr>
+                  <th scope="row">10 min each hour</th>
+                  <td>≈30 Wh</td>
+                  <td>≈4 days</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -99,7 +132,7 @@
 
     <section class="band tint" id="field-tests" aria-labelledby="field-title">
       <div class="wrap">
-        <h2 id="field-title">Field tests</h2>
+        <h2 id="field-title">Test results</h2>
         <p class="lead">After bench and wave-tank tests, we launched and recovered the integrated prototype from a small boat off Brighton.</p>
         <div class="split results-grid">
           <figure>
@@ -111,22 +144,35 @@
           </figure>
           <div>
             <h3>Deployment and telemetry</h3>
-            <p>Both enclosures were dry on inspection after recovery. The shore team could follow the buoy’s position, battery state, and recording status during the trial.</p>
+            <p>Both enclosures were dry on inspection after recovery. The buoy obtained a 3D GNSS fix using eight satellites. The shore team monitored its position and recording status, and the telemetry log showed no gaps longer than the 30-second reporting interval.</p>
             <h3>Acoustic recording</h3>
             <p>After adjusting recording gain based on the tank tests, we could distinguish events such as vessel passages and surf in the field recordings.</p>
           </div>
         </div>
 
+        <div class="technical-block" id="wave-tank">
+          <h3>Wave-tank measurement</h3>
+          <p class="lead">We logged the buoy’s inertial measurement unit (IMU) at about 10 Hz and used Welch’s power spectral density estimate to find the dominant wave frequency. Across commanded frequencies of 0.55–1.70 Hz, the capstone report gives a <strong>4.7% mean frequency error</strong>.</p>
+          <figure>
+            <a class="figure-link" href="assets/imu-wave-tank.png" aria-label="Open the full-size wave-tank results plot">
+              <img src="assets/imu-wave-tank.png" width="1253" height="475" loading="lazy"
+                   alt="Wave-tank plots compare commanded frequencies with IMU estimates. Frequency estimates fall close to the one-to-one line, while the estimated heave amplitudes fall below it and vary with frequency.">
+            </a>
+            <figcaption>Left: detected versus commanded frequency. Right: estimated heave amplitude divided by commanded amplitude. Figure 6.6 from the capstone report.</figcaption>
+          </figure>
+          <p class="measurement-note">The height estimates are uncalibrated. Pitch and roll leak gravity into the estimated vertical acceleration, and converting acceleration to displacement magnifies low-frequency errors.</p>
+        </div>
+
         <aside class="limitations" aria-labelledby="limitations-title">
           <h3 id="limitations-title">Validation limits</h3>
-          <p>The two-hour trial verified short-duration operation. Validating the original 14-day endurance target and measuring sensitivity to quiet ambient sound would require further tests.</p>
+          <p>The two-hour trial verified short-duration operation. The original 14-day endurance target still needs a longer trial. Measuring quiet ambient sound requires lower-noise gain ahead of the converter and calibration against a sound-pressure reference. The LTE modem also required manual power-up after a complete shutdown.</p>
         </aside>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <p>Photos, diagram, and dashboard view from the UCL capstone project materials.</p>
+    <p>Photos and figures from the UCL capstone materials. Technical results draw on sections 3, 4, and 6 of the report.</p>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
 </body>
