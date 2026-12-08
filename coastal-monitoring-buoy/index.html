@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A UCL engineering capstone that built and field-tested a coastal buoy for underwater acoustics, motion, and water temperature.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Coastal Monitoring Buoy · Jaesang Kim</title>
+  <link rel="stylesheet" href="project.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Project navigation">
+    <div class="wrap nav-inner">
+      <a class="back-link" href="../#research"><span aria-hidden="true">←</span> Projects</a>
+      <span class="nav-title">Coastal Monitoring Buoy</span>
+      <div class="nav-sections">
+        <a href="#overview">Overview</a>
+        <a href="#system">System</a>
+        <a href="#field-tests">Field tests</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero wrap">
+      <p class="eyebrow">UCL Mechanical Engineering capstone · 2026</p>
+      <h1>Coastal Monitoring <em>Buoy</em></h1>
+      <p class="subtitle">A field-tested platform for underwater sound, buoy motion, and water temperature.</p>
+      <p class="byline"><strong>Jaesang Kim</strong> · Team lead, MECH0073 group design project</p>
+      <div class="hero-links">
+        <a href="#system">System design</a>
+        <a class="primary" href="#field-tests">Field results <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-grid">
+        <figure>
+          <img class="hero-photo" src="assets/brighton-launch.jpg" width="589" height="384"
+               alt="The team lowers the prototype buoy from a small boat into coastal water off Brighton.">
+          <figcaption>Launching the prototype off Brighton on 1 May 2026.</figcaption>
+        </figure>
+        <dl class="metrics">
+          <div>
+            <dt>Saltwater trial</dt>
+            <dd><strong>About 2 hours</strong> The buoy floated upright before recovery off Brighton.</dd>
+          </div>
+          <div>
+            <dt>Remote monitoring</dt>
+            <dd><strong>52 uploads</strong> The server acknowledged 52 telemetry files, with zero pending at recovery.</dd>
+          </div>
+          <div>
+            <dt>Onboard logging</dt>
+            <dd><strong>Three measurements</strong> The buoy recorded underwater sound, motion, and water temperature locally.</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="band tint" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <h2 id="overview-title">Overview</h2>
+        <div class="split overview-grid">
+          <div>
+            <h3>From an existing hull to a monitoring platform</h3>
+            <p>We adapted a passive instrument carrier for nearshore monitoring. A free-flooding outer hull provided space for closed-cell flotation foam, while separate sealed enclosures protected the battery and electronics.</p>
+            <h3>My role</h3>
+            <p>I led our five-person team through the build and trials. I contributed to the mechanical build and focused on integrating the sensors, profiling power draw, and building the dashboard used to monitor the buoy from shore.</p>
+          </div>
+          <figure>
+            <img src="assets/wave-tank.png" width="471" height="525" loading="lazy"
+                 alt="The buoy floats in the wave tank with yellow floats around its hull and a tripod frame above the water.">
+            <figcaption>The prototype during a controlled wave-tank test.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="system" aria-labelledby="system-title">
+      <div class="wrap">
+        <h2 id="system-title">System design</h2>
+        <p class="lead">A Raspberry Pi coordinated local recording. A cellular link sent position, battery state, and selected summaries to shore while the raw recordings stayed on the buoy.</p>
+        <div class="split system-grid">
+          <figure>
+            <a class="figure-link" href="assets/system-architecture.png" aria-label="Open the full-size system architecture diagram">
+              <img src="assets/system-architecture.png" width="886" height="595" loading="lazy"
+                   alt="System diagram showing the hydrophone, motion and temperature sensors, Raspberry Pi, SSD, cellular modem, and battery.">
+            </a>
+            <figcaption>Electrical and data architecture from the capstone report.</figcaption>
+          </figure>
+          <div>
+            <h3>Sensing and storage</h3>
+            <p>A hydrophone recorded underwater sound. An inertial measurement unit captured buoy motion to help interpret the sound, and a probe measured water temperature.</p>
+            <h3>Power and telemetry</h3>
+            <p>Bench measurements across boot, idle, and recording showed that continuous operation for two weeks would exceed the prototype’s battery capacity. We designed for scheduled operation and used 4G/LTE to send small status updates to a React and FastAPI dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band tint" id="field-tests" aria-labelledby="field-title">
+      <div class="wrap">
+        <h2 id="field-title">Field tests</h2>
+        <p class="lead">After bench and wave-tank tests, we launched and recovered the integrated prototype from a small boat off Brighton.</p>
+        <div class="split results-grid">
+          <figure>
+            <a class="figure-link" href="assets/field-dashboard.jpg" aria-label="Open the full-size Brighton field dashboard">
+              <img src="assets/field-dashboard.jpg" width="1014" height="570" loading="lazy"
+                   alt="Dashboard view showing the buoy’s position off Brighton with water temperature, battery state, and telemetry status.">
+            </a>
+            <figcaption>Dashboard view of the Brighton trial. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption>
+          </figure>
+          <div>
+            <h3>Deployment and telemetry</h3>
+            <p>Both enclosures were dry on inspection after recovery. The shore team could follow the buoy’s position, battery state, and recording status during the trial.</p>
+            <h3>Acoustic recording</h3>
+            <p>After adjusting recording gain based on the tank tests, we could distinguish events such as vessel passages and surf in the field recordings.</p>
+          </div>
+        </div>
+
+        <aside class="limitations" aria-labelledby="limitations-title">
+          <h3 id="limitations-title">Validation limits</h3>
+          <p>The two-hour trial verified short-duration operation. Validating the original 14-day endurance target and measuring sensitivity to quiet ambient sound would require further tests.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Photos, diagram, and dashboard view from the UCL capstone project materials.</p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

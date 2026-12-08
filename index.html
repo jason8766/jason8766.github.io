@@ -14,19 +14,20 @@
   <header class="site-header container">
     <a class="wordmark" href="./">Jaesang Kim</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="#research">Research</a>
-      <a href="https://github.com/jason8766">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="#research">Research &amp; projects</a>
     </nav>
   </header>
 
   <main id="main" class="container">
     <section class="intro" aria-labelledby="name">
       <div class="intro-copy">
-        <p class="eyebrow intro-label">Robotics research</p>
         <h1 id="name">Jaesang Kim</h1>
-        <p class="intro-summary">I study how humanoid robots use onboard sensing to stay balanced while they interact with their surroundings.</p>
-        <p class="intro-bio">My recent work on the Unitree G1 asks how quickly a humanoid needs to detect a push to recover with both feet planted. I’m also interested in dexterous manipulation and in combining robot learning with model-based control.</p>
-        <a class="email-link" href="mailto:jaesang8766@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+        <p class="intro-summary">I study how humanoid robots use onboard sensing to keep their balance during physical interaction.</p>
+        <p class="intro-bio">I work with Prof. Shinsuk Park at Korea University on humanoid push recovery. I’m also interested in dexterous manipulation and how robot learning can work with model-based control.</p>
+        <div class="profile-links">
+          <a href="mailto:jaesang8766@gmail.com">Email</a>
+          <a href="https://github.com/jason8766">GitHub</a>
+        </div>
       </div>
 
       <dl class="profile-details">
@@ -41,7 +42,6 @@
           <dt class="eyebrow">Research affiliation</dt>
           <dd><strong>Korea University</strong><br>
             Human-Machine Systems Laboratory<br>
-            Working with Prof. Shinsuk Park
           </dd>
         </div>
       </dl>
@@ -50,25 +50,39 @@
     </section>
 
     <section id="research" aria-labelledby="research-title">
-      <h2 class="eyebrow section-title" id="research-title">Research</h2>
-      <article class="project" aria-labelledby="project-title">
+      <h2 class="section-title" id="research-title">Research &amp; projects</h2>
+      <article class="project" aria-labelledby="hold-title">
+        <div class="project-image hold-photo">
+          <img src="hold-before-you-step/assets/videos/hero-poster.jpg"
+               width="1920" height="1080"
+               alt="A Unitree G1 keeps both feet planted during a lateral push.">
+        </div>
         <div class="project-copy">
-          <p class="eyebrow project-type">2026 preprint</p>
-          <h3 id="project-title">Hold Before<br class="project-title-break"> You Step</h3>
-          <p class="project-summary">How quickly and accurately must a humanoid estimate a push to recover without taking a step?</p>
+          <p class="eyebrow project-type">arXiv preprint · 2026</p>
+          <h3 id="hold-title"><a href="hold-before-you-step/">Hold Before You Step</a></h3>
+          <p class="project-authors">Jeonghyeon Kim, <strong>Jaesang Kim</strong>, Shinsuk Park</p>
+          <p class="project-summary">We measured how delay and error in a push estimate affect a humanoid’s ability to recover without moving its feet.</p>
           <div class="project-links">
-            <a class="project-link" href="hold-before-you-step/">Explore the project <span aria-hidden="true">→</span></a>
-            <a class="paper-link" href="hold-before-you-step-preprint.pdf">Preprint PDF <span aria-hidden="true">↗</span></a>
+            <a href="hold-before-you-step/">Project page</a>
+            <a href="hold-before-you-step-preprint.pdf">Preprint PDF</a>
+            <a href="https://arxiv.org/abs/2611.38538">arXiv</a>
           </div>
         </div>
-        <figure class="experiment">
-          <div class="experiment-photo">
-            <img src="hold-before-you-step/assets/videos/hero-poster.jpg"
-                 width="1920" height="1080"
-                 alt="A Unitree G1 stands with both feet planted as a researcher applies a lateral push.">
+      </article>
+      <article class="project" aria-labelledby="buoy-title">
+        <div class="project-image buoy-photo">
+          <img src="coastal-monitoring-buoy/assets/wave-tank.png"
+               width="471" height="525" alt="The prototype coastal monitoring buoy afloat in a wave tank.">
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow project-type">UCL engineering capstone · 2026</p>
+          <h3 id="buoy-title"><a href="coastal-monitoring-buoy/">Coastal Monitoring Buoy</a></h3>
+          <p class="project-summary">I led a five-person team that built and field-tested a buoy for underwater sound, motion, and water temperature. We monitored the prototype from shore during a two-hour Brighton trial.</p>
+          <div class="project-links">
+            <a href="coastal-monitoring-buoy/">Project page</a>
+            <a href="coastal-monitoring-buoy/#field-tests">Field results</a>
           </div>
-          <figcaption>Unitree G1 <span aria-hidden="true">/</span> Hardware experiment</figcaption>
-        </figure>
+        </div>
       </article>
     </section>
   </main>
